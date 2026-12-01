@@ -55,4 +55,47 @@ class ProductController extends Controller
 
         return $query->paginate(12)->withQueryString();
     }
+
+    public function show(string $slug)
+    {
+        $product = Product::with('platform:id,name,slug')
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        // Active offers that still have unsold keys, cheapest first
+        $offers = $product->offers()
+            ->where('is_active', true)
+            ->with('seller:id,name,rating,sales_count')
+            ->withCount(['keys as stock' => fn ($q) => $q->where('is_sold', false)])
+            ->orderBy('price')
+            ->get()
+            ->filter(fn ($offer) => $offer->stock > 0)
+            ->values();
+
+        // Cheapest = first offer. Top rated = best seller rating, then most sales.
+        $cheapestId = $offers->first()?->id;
+        $topRatedId = $offers
+            ->sort(fn ($a, $b) => [$b->seller->rating, $b->seller->sales_count]
+                <=> [$a->seller->rating, $a->seller->sales_count])
+            ->first()?->id;
+
+        return [
+            'id' => $product->id,
+            'name' => $product->name,
+            'slug' => $product->slug,
+            'description' => $product->description,
+            'image_url' => $product->image_url,
+            'release_date' => $product->release_date,
+            'platform' => $product->platform,
+            'offers' => $offers->map(fn ($offer) => [
+                'id' => $offer->id,
+                'price' => $offer->price,
+                'region' => $offer->region,
+                'stock' => $offer->stock,
+                'seller' => $offer->seller,
+                'is_cheapest' => $offer->id === $cheapestId,
+                'is_top_rated' => $offer->id === $topRatedId,
+            ]),
+        ];
+    }
 }
