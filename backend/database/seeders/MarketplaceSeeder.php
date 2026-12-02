@@ -100,6 +100,8 @@ class MarketplaceSeeder extends Seeder
                 'description' => "Digital key for {$name} ({$platformName}). The key is delivered on your order page right after payment.",
                 'image_url' => 'https://placehold.co/400x500/3b1d8f/ffffff?text=' . urlencode($name),
                 'release_date' => now()->subDays(rand(100, 2000))->toDateString(),
+                'list_price' => $basePrice,
+                'sold_count' => rand(50, 5000),
             ]);
 
             // 4. Offers: 3 to 5 different sellers per product
