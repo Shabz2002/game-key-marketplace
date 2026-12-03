@@ -1,1 +1,25 @@
 @import "tailwindcss";
+
+@theme {
+  /* Colors estimated from eneba.com */
+  --color-brand-bg: #4a1fb5;        /* page background (vivid violet) */
+  --color-brand-header: #4a1fb5;    /* top bar with logo and search */
+  --color-brand-nav: #3d1495;       /* darker category bar under the header */
+  --color-brand-card: #3b1594;      /* cards, cookie box, panels */
+  --color-brand-input: #4217a8;     /* search box background */
+  --color-brand-primary: #ffd500;   /* main buttons (yellow, use dark text on it) */
+  --color-brand-accent: #d9265f;    /* highlight buttons and badges (like "Giveaway") */
+  --color-brand-muted: #c9bdf0;     /* small light-purple text */
+  --color-brand-border: #7a5ad6;    /* thin outlines (search box, secondary buttons) */
+
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-card: 12px;
+  --radius-button: 6px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-brand-bg);
+  color: white;
+  font-family: var(--font-sans);
+}
