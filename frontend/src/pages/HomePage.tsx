@@ -1,26 +1,12 @@
-import { useQuery } from '@tanstack/react-query'
-import { api } from '../lib/api'
-
-type Banner = { id: number; title: string; subtitle: string | null }
+import BannerSlider from '../components/BannerSlider'
+import ProductBlock from '../components/ProductBlock'
 
 export default function HomePage() {
-  const { data, isLoading, error } = useQuery({
-    queryKey: ['banners'],
-    queryFn: () => api<Banner[]>('/home/banners'),
-  })
-
   return (
     <div>
-      <h1 className="text-3xl font-bold">Home</h1>
-      {isLoading && <p>Loading...</p>}
-      {error && <p className="text-red-400">Error: {error.message}</p>}
-      <ul className="mt-4 list-disc pl-6">
-        {data?.map((banner) => (
-          <li key={banner.id}>
-            {banner.title} <span className="text-brand-muted">{banner.subtitle}</span>
-          </li>
-        ))}
-      </ul>
+      <BannerSlider />
+      <ProductBlock title="Best sellers" endpoint="/home/best-sellers" seeAllTo="/store" />
+      <ProductBlock title="Deals" endpoint="/home/deals" seeAllTo="/store?sort=price_asc" />
     </div>
   )
 }
