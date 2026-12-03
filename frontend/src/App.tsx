@@ -2,13 +2,14 @@ import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import HomePage from './pages/HomePage'
 import PlaceholderPage from './pages/PlaceholderPage'
+import StorePage from './pages/StorePage'
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
-        <Route path="/store" element={<PlaceholderPage />} />
+        <Route path="/store" element={<StorePage />} />
         <Route path="/search" element={<PlaceholderPage />} />
         <Route path="/product/:slug" element={<PlaceholderPage />} />
         <Route path="/cart" element={<PlaceholderPage />} />

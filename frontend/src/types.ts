@@ -18,3 +18,9 @@ export type Banner = {
   image_url: string
   link_url: string
 }
+export type Paginated<T> = {
+  data: T[]
+  current_page: number
+  last_page: number
+  total: number
+}
