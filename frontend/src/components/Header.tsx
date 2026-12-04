@@ -1,8 +1,16 @@
-import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 
 export default function Header() {
   const [text, setText] = useState('')
+  const location = useLocation()
+  const [params] = useSearchParams()
+
+  // On the search page, show the current search in the box. On other pages, clear it.
+  useEffect(() => {
+    setText(location.pathname === '/search' ? (params.get('q') ?? '') : '')
+  }, [location.pathname, params])
+
   const navigate = useNavigate()
 
   function handleSearch(e: React.FormEvent) {

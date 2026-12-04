@@ -24,3 +24,8 @@ export type Paginated<T> = {
   last_page: number
   total: number
 }
+export type SearchResponse = {
+  query: string
+  count: number
+  results: Product[]
+}

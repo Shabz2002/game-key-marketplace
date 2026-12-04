@@ -3,6 +3,7 @@ import Layout from './components/Layout'
 import HomePage from './pages/HomePage'
 import PlaceholderPage from './pages/PlaceholderPage'
 import StorePage from './pages/StorePage'
+import SearchPage from './pages/SearchPage'
 
 export default function App() {
   return (
@@ -10,7 +11,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/store" element={<StorePage />} />
-        <Route path="/search" element={<PlaceholderPage />} />
+        <Route path="/search" element={<SearchPage />} />
         <Route path="/product/:slug" element={<PlaceholderPage />} />
         <Route path="/cart" element={<PlaceholderPage />} />
         <Route path="/checkout" element={<PlaceholderPage />} />
