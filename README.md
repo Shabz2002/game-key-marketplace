@@ -71,4 +71,10 @@ Frontend (Node.js):
     copy .env.example .env
     npm run dev
 
-Open http://localhost:5173
+Live app: https://game-key-marketplace.vercel.app
+Backend API: https://game-key-marketplace-5unr.onrender.com/api
+
+#The first request can be slow as im using free deployment.
+
+Demo account: shabz75@gmail.com Password:123456789
+            : amal12@gmail.com Password:000000000
