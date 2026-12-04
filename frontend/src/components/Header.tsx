@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useCart } from '../lib/cart-context'
+import { useAuth } from '../lib/auth-context'
 
 export default function Header() {
   const [text, setText] = useState('')
@@ -14,6 +15,7 @@ export default function Header() {
 
   const navigate = useNavigate()
   const { count } = useCart()
+  const { user, logout } = useAuth()
 
   function handleSearch(e: React.FormEvent) {
     e.preventDefault()
@@ -48,12 +50,27 @@ export default function Header() {
             )}
           </Link>
           <Link to="/orders" className="hover:text-brand-accent">Orders</Link>
-          <Link
-            to="/login"
-            className="rounded-full bg-brand-primary px-4 py-2 hover:opacity-90"
-          >
-            Sign in
-          </Link>
+          {user ? (
+            <>
+              <span className="hidden text-brand-muted sm:inline">Hi, {user.name.split(' ')[0]}</span>
+              <button
+                onClick={async () => {
+                  await logout()
+                  navigate('/')
+                }}
+                className="rounded-full bg-brand-header px-4 py-2 ring-1 ring-white/30 hover:opacity-90"
+              >
+                Sign out
+              </button>
+            </>
+          ) : (
+            <Link
+              to="/login"
+              className="rounded-full bg-brand-primary px-4 py-2 hover:opacity-90"
+            >
+              Sign in
+            </Link>
+          )}
         </nav>
       </div>
     </header>
