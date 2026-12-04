@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { Product } from '../types'
 import { formatPrice } from '../lib/format'
+import CoverArt from './CoverArt'
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
@@ -9,12 +10,7 @@ export default function ProductCard({ product }: { product: Product }) {
       className="group block overflow-hidden rounded-(--radius-card) bg-brand-card transition hover:-translate-y-1"
     >
       <div className="relative">
-        <img
-          src={product.image_url ?? ''}
-          alt={product.name}
-          className="aspect-[4/5] w-full object-cover"
-          loading="lazy"
-        />
+        <CoverArt name={product.name} className="aspect-[4/5] w-full" />
         {!!product.discount_percent && (
           <span className="absolute left-2 top-2 rounded-md bg-brand-accent px-2 py-1 text-xs font-bold text-black">
             -{product.discount_percent}%

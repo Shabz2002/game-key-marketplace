@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { useCart } from '../lib/cart-context'
 
 export default function Header() {
   const [text, setText] = useState('')
@@ -12,6 +13,7 @@ export default function Header() {
   }, [location.pathname, params])
 
   const navigate = useNavigate()
+  const { count } = useCart()
 
   function handleSearch(e: React.FormEvent) {
     e.preventDefault()
@@ -37,7 +39,14 @@ export default function Header() {
 
         <nav className="flex items-center gap-5 text-sm font-semibold">
           <Link to="/store" className="hover:text-brand-accent">Store</Link>
-          <Link to="/cart" className="hover:text-brand-accent">Cart</Link>
+          <Link to="/cart" className="hover:text-brand-accent">
+            Cart
+            {count > 0 && (
+              <span className="ml-1 rounded-full bg-brand-accent px-2 py-0.5 text-xs font-bold text-black">
+                {count}
+              </span>
+            )}
+          </Link>
           <Link to="/orders" className="hover:text-brand-accent">Orders</Link>
           <Link
             to="/login"

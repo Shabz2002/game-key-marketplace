@@ -29,3 +29,30 @@ export type SearchResponse = {
   count: number
   results: Product[]
 }
+export type Seller = {
+  id: number
+  name: string
+  rating: string | number
+  sales_count: number
+}
+
+export type Offer = {
+  id: number
+  price: string | number
+  region: string
+  stock: number
+  seller: Seller
+  is_cheapest: boolean
+  is_top_rated: boolean
+}
+
+export type ProductDetail = {
+  id: number
+  name: string
+  slug: string
+  description: string | null
+  image_url: string | null
+  release_date: string | null
+  platform: Platform
+  offers: Offer[]
+}
