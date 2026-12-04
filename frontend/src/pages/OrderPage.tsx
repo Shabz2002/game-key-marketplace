@@ -95,9 +95,18 @@ export default function OrderPage() {
   return (
     <div>
       {justPaid && (
-        <div className="mb-4 rounded-(--radius-card) bg-emerald-500/20 p-4 text-emerald-100">
-          <p className="font-bold">Payment successful!</p>
-          <p className="text-sm">Your keys are ready below. Click "Reveal key" to see them.</p>
+        <div className="mb-6 rounded-(--radius-card) bg-emerald-400 p-6 text-black">
+          <p className="text-2xl font-extrabold">🎉 Congratulations! Your purchase is complete.</p>
+          <p className="mt-1">
+            Thank you for your order. Your key is ready below. Click "Reveal key" to see it, and use
+            "Copy" to save it. You can always find it again under Orders.
+          </p>
+          <Link
+            to="/store"
+            className="mt-4 inline-block rounded-full bg-black px-5 py-2 text-sm font-semibold text-white hover:opacity-90"
+          >
+            Continue shopping
+          </Link>
         </div>
       )}
 
