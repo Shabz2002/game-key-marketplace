@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import FormField from '../components/FormField'
@@ -33,8 +33,10 @@ export default function CheckoutPage() {
   const [cvc, setCvc] = useState('')
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const paid = useRef(false) // true once the payment succeeded
 
-  if (items.length === 0) return <Navigate to="/cart" replace />
+  // An empty cart sends you back to the cart, except right after a successful payment
+  if (items.length === 0) return paid.current ? null : <Navigate to="/cart" replace />
 
   async function handlePay(e: React.FormEvent) {
     e.preventDefault()
@@ -54,9 +56,10 @@ export default function CheckoutPage() {
       })
 
       // The order exists now. Refresh the lists, go to the order page, then empty the cart.
+      paid.current = true
       await queryClient.invalidateQueries({ queryKey: ['orders'] })
       queryClient.invalidateQueries({ queryKey: ['product'] }) // stock changed
-      navigate(`/orders/${result.order_id}`, { state: { justPaid: true } })
+      navigate(`/orders/${result.order_id}`, { replace: true, state: { justPaid: true } })
       clear()
     } catch (err) {
       setError(errorMessage(err))
