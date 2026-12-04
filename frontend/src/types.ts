@@ -56,3 +56,27 @@ export type ProductDetail = {
   platform: Platform
   offers: Offer[]
 }
+export type OrderSummary = {
+  id: number
+  total: string | number
+  status: string
+  created_at: string
+  items_count: number
+}
+
+export type OrderItemDetail = {
+  product_name: string
+  product_slug: string
+  image_url: string | null
+  seller: string
+  price: string | number
+  key: string
+}
+
+export type OrderDetail = {
+  id: number
+  total: string | number
+  status: string
+  created_at: string
+  items: OrderItemDetail[]
+}

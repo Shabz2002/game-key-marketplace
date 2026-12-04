@@ -2,9 +2,11 @@ import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import ProtectedRoute from './components/ProtectedRoute'
 import CartPage from './pages/CartPage'
+import CheckoutPage from './pages/CheckoutPage'
 import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
-import PlaceholderPage from './pages/PlaceholderPage'
+import OrderPage from './pages/OrderPage'
+import OrdersPage from './pages/OrdersPage'
 import ProductPage from './pages/ProductPage'
 import RegisterPage from './pages/RegisterPage'
 import SearchPage from './pages/SearchPage'
@@ -24,9 +26,9 @@ export default function App() {
 
         {/* Only for signed-in users */}
         <Route element={<ProtectedRoute />}>
-          <Route path="/checkout" element={<PlaceholderPage />} />
-          <Route path="/orders" element={<PlaceholderPage />} />
-          <Route path="/orders/:id" element={<PlaceholderPage />} />
+          <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/orders" element={<OrdersPage />} />
+          <Route path="/orders/:id" element={<OrderPage />} />
         </Route>
       </Route>
     </Routes>
